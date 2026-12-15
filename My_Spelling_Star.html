@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>🌟 My Spelling Star</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#352862;font:600 20px/1.35 "Trebuchet MS",system-ui,sans-serif;text-align:center;background:linear-gradient(#e5e6ff,#f7efff 60%,#ffeaf1) fixed}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;color:#fff}
+.sky:before,.sky:after{content:"";position:absolute;width:38vw;height:16vw;border-radius:50%;background:white;opacity:.68;left:-14vw;bottom:-6vw;box-shadow:18vw 6vw white,42vw 5vw white,67vw 4vw white,89vw 1vw white,108vw -4vw white}
+.sky:after{top:15%;left:-22vw;box-shadow:109vw -7vw white;opacity:.45}
+.sky i{position:absolute;font-style:normal;font-size:clamp(24px,5vw,58px)}
+main{width:min(94%,640px);margin:auto;padding:clamp(14px,4vh,50px) 0 32px}
+h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(21px,5.1vw,40px);letter-spacing:-.035em;font-weight:1000;color:#5637a8;margin:0;text-shadow:0 3px white}
+h1 span{font-size:.72em;vertical-align:12%}
+.sub{color:#67558c;font-size:clamp(16px,3vw,21px);margin:6px 0 26px}
+.hero{display:block;margin:auto;width:clamp(150px,28vh,270px);height:auto}
+button,summary,input{font:inherit;color:inherit}
+button,summary{cursor:pointer;touch-action:manipulation;min-height:50px}
+button{border:0;background:#eeeaff;border-radius:18px;font-weight:800;padding:13px 17px;box-shadow:0 4px #d8cff8;transition:transform .13s}
+button:active{transform:translateY(3px);box-shadow:none}
+:focus-visible{outline:4px solid #1165b7;outline-offset:3px}
+.menu{display:grid;gap:15px;max-width:540px;margin:auto}
+.menu button{display:flex;align-items:center;gap:4%;background:var(--c);border:3px solid white;padding:9px 5% 9px 3%;font-size:clamp(19px,3.6vw,27px);box-shadow:0 5px 0 var(--s),0 9px 16px #58478c12;border-radius:24px;text-align:left}
+.menu b{display:grid;place-items:center;background:#ffffffb8;border-radius:17px;width:clamp(46px,8vw,62px);aspect-ratio:1;font-size:1.32em}
+.menu button:after{content:"";border:solid currentColor;border-width:4px 4px 0 0;width:10px;height:10px;transform:rotate(45deg);margin-left:auto;opacity:.65}
+nav,.row,.stat{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{margin:0 0 18px;font-size:clamp(16px,3vw,21px)}
+nav button{background:white;padding:9px 13px}
+section{background:white;padding:clamp(14px,4vw,32px);border-radius:28px;box-shadow:0 7px 0 #dcd3fa,0 15px 35px #66509012}
+.stack{display:grid;gap:17px}
+.primary{background:#6842cf;color:white;box-shadow:0 5px #48269f;font-size:1.12em}
+.hear{background:#cdeeff;color:#12466e;box-shadow:0 4px #98d4f6}
+.gold{background:#ffe599;box-shadow:0 4px #efc060}
+.row{justify-content:center;flex-wrap:wrap}
+.row>*{flex:auto}
+label{display:block;padding:9px;cursor:pointer}
+input[type=checkbox]{width:26px;height:26px;vertical-align:middle;accent-color:#6842cf}
+.word{font-size:clamp(21px,7.9vw,54px);font-weight:900;text-transform:uppercase;color:#5934bb;white-space:nowrap;letter-spacing:.015em}
+progress{width:100%;height:16px;accent-color:#7852db}
+#answer{width:100%;min-width:0;text-align:center;font-size:clamp(23px,5vw,36px);padding:10px 4px;border:3px solid #ae98ee;border-radius:16px;caret-color:#6125ca}
+#entry{display:grid;gap:13px;scroll-margin:12px}
+#entry label{padding:0}
+#hint,#message,.good{color:#15614e}
+#hint:empty,#message:empty,#voice:empty{display:none}
+small,footer,details,#voice{font-size:16px;color:#62537d}
+footer{margin-top:24px}
+summary{padding:14px}
+.stat{border-bottom:2px solid #efe9fc;padding:10px 0;text-align:left;font-size:clamp(16px,3vw,20px)}
+.stat b{color:#5c34bd;font-size:1.23em;white-space:nowrap}
+table{width:100%;table-layout:fixed;font-size:clamp(14px,3vw,20px);overflow-wrap:anywhere}
+td{padding:8px 2px;border-top:1px solid #ddd}
+td+td{color:#186048}
+@media(max-height:730px) and (min-width:680px){
+.home{width:min(95%,1040px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3vw;min-height:93vh}
+.home h1{font-size:3.4vw;font-size:min(3.4vw,37px)}
+.menu{margin:0;gap:12px}.menu button{font-size:clamp(18px,2.6vw,24px);padding-block:6px}.menu b{width:48px}
+}
+@media(max-height:550px) and (min-width:620px){
+main{padding-top:8px}section{padding:14px}.stack{gap:11px}
+#entry{grid-template-columns:1fr auto;align-items:center}#entry label,#message{grid-column:1/-1}
+nav{margin-bottom:8px}button{padding:9px 14px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<div class="sky" aria-hidden="true"><i style="left:9%;top:32%;color:#ffbbce">✦</i><i style="right:8%;top:50%;color:#c7b2fa">✦</i><i style="left:16%;top:71%;color:#ffd477">✦</i></div>
+<main id="app"></main>
+<footer id="notice" role="status"></footer>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+<script>
+'use strict';
+const words = [
+ 'Christmas','Battered','Magnifying','Curiously','Discoloured',
+ 'Advertising','Desperate','Episode','Hedge','Meadow',
+ 'Creepiness','Stream','Peeped','Conversation','Occurred',
+ 'Marmalade','Disappointment','Giggles','Worse','Glance',
+ 'Solitude','Pleasure','Sprightly','Refrigerator','Fantastic'
+];
+const modes=['Learn My Words','Listen & Spell','Final Spelling Quiz','My Tricky Words','My Progress'];
+const icons=['📖','🔊','🏆','💪','⭐'];
+const colours=[['#ffdaeb','#efb7d7'],['#cfecff','#aad5f7'],['#ffedaf','#f3d184'],['#caf5e5','#99dfcb'],['#e3d8ff','#c7b2f8']];
+const $=id=>document.getElementById(id);
+const app=$('app'), key='my_spelling_star_v1';
+let round, item, randomOrder=true, persistent=true;
+function fresh(){
+ return {stats:words.map(()=>({tries:0,wrong:0,first:0,streak:0,hints:0,helped:0,lastWrong:''})),best:{},last:null};
+}
+function temporary(){
+ persistent=false;
+ $('notice').textContent='For parents — Progress may be lost when you close this file.';
+}
+function load(){
+ try{
+  const data=JSON.parse(localStorage.getItem(key));
+  if(data?.stats?.length===25 && data.stats.every(s=>s && Number.isInteger(s.tries)) && data.best)return data;
+ }catch{temporary()}
+ return fresh();
+}
+let data=load();
+function save(){
+ if(persistent)try{localStorage.setItem(key,JSON.stringify(data))}catch{temporary()}
+}
+save();
+function tricky(){
+ return words.map((w,i)=>i).filter(i=>data.stats[i].wrong && data.stats[i].streak<2)
+ .sort((a,b)=>data.stats[b].wrong-data.stats[a].wrong);
+}
+// Speech is restricted to voices reported as local.
+let engine,voice,serial=0,watchdog;
+function chooseVoice(){
+ try{
+  const list=engine.getVoices().filter(v=>v.localService && /^en([-_]|$)/i.test(v.lang));
+  voice=list.find(v=>/^en[-_]gb/i.test(v.lang)) || list[0];
+  if(voice && $('voice')?.dataset.waiting==='yes')$('voice').textContent='Voice ready. Tap to hear it.';
+ }catch{voice=null}
+}
+try{
+ engine=window.speechSynthesis;
+ if(engine){chooseVoice();engine.onvoiceschanged=chooseVoice}
+}catch{}
+function stopSpeech(){
+ serial++;clearTimeout(watchdog);
+ try{engine?.cancel()}catch{}
+}
+function speak(word){
+ stopSpeech();
+ const token=serial, box=$('voice');
+ box.textContent='';box.dataset.waiting='';
+ function failed(){
+  if(token!==serial)return;
+  stopSpeech();
+  box.innerHTML="🔇 Voice isn't available. Let's practise by looking at the words!<br>Try the speaker again or ask a grown-up to read."+
+   (round && round.mode!==2 ? '<br>'+button('look','👀 Look at my word'):'');
+ }
+ chooseVoice();
+ if(!voice){box.dataset.waiting='yes';failed();return}
+ try{
+  const u=new SpeechSynthesisUtterance(word);
+  u.lang=voice.lang;u.voice=voice;u.rate=.8;u.pitch=1;
+  u.onerror=failed;
+  u.onend=()=>{if(token===serial){clearTimeout(watchdog);serial++}};
+  watchdog=setTimeout(failed,8000);
+  engine.speak(u);
+  if($('hear'))$('hear').textContent='🔊 Hear Again';
+ }catch{failed()}
+}
+function button(action,label,style='',id=''){
+ return '<button type="button" data-do="'+action+'" class="'+style+'" '+(id?'id="'+id+'"':'')+'>'+label+'</button>';
+}
+function view(html,homePage=false){
+ stopSpeech();
+ app.className=homePage?'home':'';
+ app.innerHTML=html;
+ window.scrollTo(0,0);
+ fitWord();
+}
+function fitWord(){
+ const el=$('word');
+ if(!el)return;
+ el.style.fontSize='';
+ if(el.scrollWidth>el.clientWidth)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*el.clientWidth/el.scrollWidth*.98)+'px';
+}
+window.addEventListener('resize',fitWord);
+function panel(title,content){
+ view('<nav>'+button('home','🏠 Home')+'<strong>'+title+'</strong></nav><section class="stack">'+content+'</section>');
+}
+function home(){
+ round=null;
+ view(`<header>
+ <svg class="hero" viewBox="0 0 260 165" aria-hidden="true">
+ <g fill="#ffb53a"><path d="M30 64q2 14 13 16-11 2-13 16-2-14-13-16 11-2 13-16M207 13q2 12 11 14-9 2-11 14-2-12-11-14 9-2 11-14"/></g>
+ <path fill="#a584ed" d="M226 81q2 15 14 17-12 2-14 17-2-15-14-17 12-2 14-17M62 11q2 10 10 12-8 2-10 12-2-10-10-12 8-2 10-12"/>
+ <g fill="#fa8ead"><circle cx="48" cy="119" r="5"/><circle cx="232" cy="59" r="4"/></g>
+ <g transform="rotate(-7 130 85)">
+ <path id="star" d="M116 17Q130 -5 144 17L162 49 199 55Q223 60 206 79L179 105 184 140Q186 160 165 151L130 134 95 151Q74 160 76 140L81 105 54 79Q37 60 61 55L98 49Z" fill="#ffbf39" stroke="white" stroke-width="9" stroke-linejoin="round"/>
+ <path fill="#ffe16a" d="M116 17Q130 -5 144 17L162 49 199 55Q217 58 205 70L175 99 180 134Q181 149 165 141L130 124 95 141Q79 149 80 134L85 99 55 70Q43 58 61 55L98 49Z"/>
+ <path d="M115 38l9-16" stroke="#fff7c2" stroke-width="8" stroke-linecap="round"/>
+ <g fill="#422956"><ellipse cx="104" cy="80" rx="6" ry="9"/><ellipse cx="156" cy="80" rx="6" ry="9"/><path d="M118 90Q130 94 142 90C141 110 119 110 118 90"/></g>
+ <g fill="#ff9984"><ellipse cx="92" cy="94" rx="10" ry="6"/><ellipse cx="168" cy="94" rx="10" ry="6"/></g></g></svg>
+ <h1><span>🌟</span> MY SPELLING STAR <span>🌟</span></h1>
+ <p class="sub">Let's become a spelling superstar!</p></header>
+ <div class="menu">`+modes.map((m,i)=>`<button data-do="mode${i}" style="--c:${colours[i][0]};--s:${colours[i][1]}"><b>${icons[i]}</b>${m}</button>`).join('')+'</div>',true);
+}
+function select(mode){
+ round=null;
+ if(mode===4)return progressPage();
+ if(mode===3){
+  const list=tricky();
+  return panel(modes[3],list.length?
+   '<h2>💪 '+list.length+' tricky '+(list.length===1?'word':'words')+'</h2>'+button('drill','🔊 Listen & Spell','primary')+button('study','📖 Look & Hide'):
+   '<h2>🎉 Hooray! No tricky words yet!</h2>'+button('all','🌟 Practise All Words','primary'));
+ }
+ const quiz=mode===2;
+ panel(modes[mode],'<h2>How many words?</h2>'+
+ button('start'+mode+'-5',quiz?'Quick Quiz · 5 words':'Quick · 5 words')+
+ button('start'+mode+'-10',quiz?'Practice Quiz · 10 words':'Normal · 10 words','primary')+
+ button('start'+mode+'-25',quiz?'🏆 Full 25-word Quiz':'⭐ Full practice · 25 words','gold')+
+ '<label><input id="shuffle" type="checkbox" '+(randomOrder?'checked':'')+'> Mix up the words</label>');
+}
+function start(mode,n,list=null,study=false){
+ const order=list?list.slice():words.map((w,i)=>i);
+ if(!list && randomOrder)for(let i=order.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [order[i],order[j]]=[order[j],order[i]];
+ }
+ round={mode,order:order.slice(0,n),study:study||mode===0,pos:0,results:[]};
+ next();
+}
+function next(){
+ const r=round;
+ if(r.pos===r.order.length)return finish();
+ const index=r.order[r.pos];
+ item={index,word:words[index],misses:0,hint:0,help:false,done:false,draft:''};
+ if(r.study)look();else typeWord();
+ if(r.mode===2)speak(item.word);
+}
+function activity(content){
+ const r=round,total=r.order.length;
+ panel(modes[r.mode],`<strong>Word ${r.pos+1} of ${total}</strong><progress aria-label="Word number" max="${total}" value="${r.pos+1}"></progress>`+
+ content+'<div id="voice" role="status"></div>');
+}
+function hear(label='Hear My Word'){return button('hear','🔊 '+label,'hear','hear')}
+function shown(){return '<div id="word" class="word">'+item.word+'</div>'}
+function look(){
+ if(round.mode===2)return;
+ item.draft=$('answer')?.value||'';
+ activity('<strong>👀 Look carefully at your word!</strong>'+shown()+hear()+
+ (item.done?advance():button('hide','🙈 Hide My Word','primary')));
+}
+function advance(){return button('next',round.pos+1===round.order.length?'See my results ⭐':'Next Word ➜','primary')}
+function typeWord(message=''){
+ const r=round,learn=r.study,quiz=r.mode===2;
+ activity(hear(learn?'Hear My Word':'Tap to hear your word')+
+ '<div id="hint" role="status"></div><div id="entry"><label for="answer">✏️ '+(learn?'Now spell it from memory!':'Type the word you hear.')+
+ '</label><input id="answer" type="text" maxlength="40" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">'+
+ button('check',quiz?'Send answer ➜':learn?'✅ Check My Spelling':'✅ Check','primary')+
+ '<div id="message" role="status">'+message+'</div></div>'+
+ (quiz?'':'<div class="row">'+button('hint','💡 Help Me')+(learn||r.mode===3?button('look',learn?'👀 Show Me Again':'👀 Look & Hide'):'')+'</div>')+
+ '<small>Grown-up list · No. '+(item.index+1)+'</small>');
+ $('answer').value=item.draft;
+ displayHint();
+}
+function displayHint(){
+ if(item.hint)$('hint').textContent='Starts with '+item.word[0]+(item.hint===2?' · '+item.word.length+' letters':'');
+}
+function check(){
+ const r=round,field=$('answer');
+ if(!field||item.done)return;
+ const answer=field.value.trim();
+ if(!answer){$('message').textContent='✏️ Type a word first.';return}
+ const s=data.stats[item.index],correct=answer.toLowerCase()===item.word.toLowerCase();
+ const independent=correct&&!item.misses&&!item.help;
+ const improving=s.wrong>0&&s.streak<2;
+ s.tries++;
+ if(!correct){
+  s.wrong++;s.lastWrong=answer;s.streak=0;item.misses++;
+ }else if(independent){s.first++;s.streak++}
+ else s.helped++;
+ save();
+ if(r.mode!==2&&!correct&&(r.study||item.misses<2)){
+  item.draft='';
+  typeWord(r.study?"💪 Good try! Let's practise again!":"💪 Almost! Try once more!");
+  return;
+ }
+ item.done=true;
+ r.results.push({index:item.index,answer,correct,independent,missed:item.misses>0});
+ if(r.mode===2){r.pos++;next();return}
+ const cheers=['⭐ Well done!','💖 Amazing spelling!','🎉 Fantastic!','✨ Wonderful work!'];
+ const praise=!correct?"Let's learn this one together!":improving&&independent?
+ (s.streak===2?'🏆 You mastered it!':'🌟 Getting stronger!'):!independent?'💪 You did it!':r.study?'🌟 Brilliant! You got it!':r.pos===0?'🌟 Amazing! One star for you!':cheers[r.pos%4];
+ activity('<h2 class="good" role="status">'+praise+'</h2>'+shown()+advance()+hear('Hear Again')+(!correct?button('look','👀 Look Again'):''));
+}
+function finish(){
+ const r=round,n=r.results.length,score=r.results.filter(x=>x.independent).length;
+ const misses=r.results.filter(x=>x.missed);
+ if(r.mode===2){
+  data.best[n]=Math.max(data.best[n]||0,score);
+  data.last={score,n,results:r.results};save();
+  return report(data.last);
+ }
+ panel(modes[r.mode],'<h2>🌟 Round complete!</h2><strong>'+score+' out of '+n+' on your first try without help</strong>'+
+ (misses.length?button('retry','💪 Practise My Mistakes','primary'):'')+
+ (r.mode===0?button('same','🔊 Listen & Spell','hear'):button('mode3','💪 My Tricky Words'))+
+ button('mode2','🏆 Final Spelling Quiz','gold')+button('again','🔁 Practise Again'));
+}
+function report(result){
+ const {score,n,results}=result,pct=Math.round(score*100/n);
+ const errors=results.filter(x=>!x.correct);
+ const cheer=pct===100?'🏆 WOW! YOU ARE A SPELLING SUPERSTAR!':pct>=80?'🌟 Fantastic work!':pct>=60?'💖 Great effort! Keep practising!':"💪 You're learning! Let's try again!";
+ panel('Final Spelling Quiz',`<h2>🏆 QUIZ COMPLETE!</h2><strong role="status">You got ${score} out of ${n} correct! · ${pct}%</strong><div>${cheer}</div><strong>Words to practise · ${errors.length}</strong>`+
+ (errors.length?button('retry','💪 Practise My Mistakes','primary'):'')+button('again','🔁 Take Quiz Again','gold')+
+ (errors.length?'<table><thead><tr><th>Your answer</th><th>Correct spelling</th></tr></thead><tbody id="errors"></tbody></table>':'')+button('home','🏠 Home'));
+ for(const x of errors){
+  const row=$('errors').insertRow();
+  row.insertCell().textContent=x.answer;
+  row.insertCell().textContent=words[x.index];
+ }
+}
+function progressPage(){
+ const stats=data.stats, mastered=stats.filter(s=>s.streak>=2).length;
+ const sum=k=>stats.reduce((a,s)=>a+s[k],0);
+ const stat=(label,value)=>'<div class="stat">'+label+'<b>'+value+'</b></div>';
+ const best=n=>Number.isInteger(data.best[n])?data.best[n]+'/'+n:'—';
+ panel('My Progress','<h2>🌟 My Spelling Progress</h2><div>'+
+ stat('⭐ Words practised',stats.filter(s=>s.tries).length+'/25')+
+ stat('✅ Correct first tries',sum('first'))+stat('💪 Tricky words',tricky().length)+
+ stat('🏆 Best full quiz',best(25))+stat('Best 5 · Best 10',best(5)+' · '+best(10))+
+ stat('📚 Words mastered',mastered+'/25')+'</div><progress aria-label="Words mastered" max="25" value="'+mastered+'"></progress>'+
+ '<small>Get a word right first time twice without help to master it.</small>'+
+ (data.last?button('last','Last quiz · '+data.last.score+'/'+data.last.n):'')+
+ button('mode1','🔁 Practise Again','primary')+
+ '<details><summary>For grown-ups</summary>First tries count across rounds. Hints used on '+sum('hints')+' turns. Correct with help or retries · '+sum('helped')+
+ '<p>In Airplane Mode, listen for “Fantastic”.</p><div class="stack">'+button('test','🔊 Test voice','hear')+'<div role="status" id="voice"></div>'+button('reset','Reset Progress')+'</div></details>');
+}
+app.addEventListener('click',event=>{
+ const target=event.target.closest('button');
+ if(!target||!app.contains(target))return;
+ const action=target.dataset.do;
+ if(event.detail>1 && action!=='hear' && action!=='test' && action!=='hint')return;
+ if(action.startsWith('mode'))return select(+action.slice(4));
+ if(action.startsWith('start')){
+  randomOrder=$('shuffle').checked;
+  const [mode,n]=action.slice(5).split('-').map(Number);
+  return start(mode,n);
+ }
+ switch(action){
+ case 'home':home();break;
+ case 'all':start(1,25);break;
+ case 'study':case 'drill':start(3,25,tricky(),action==='study');break;
+ case 'hear':speak(item.word);break;
+ case 'test':speak('Fantastic');break;
+ case 'hide':typeWord();break;
+ case 'look':item.help=true;look();break;
+ case 'hint':
+  if(!item.hint){data.stats[item.index].hints++;save()}
+  item.help=true;item.hint=Math.min(2,item.hint+1);displayHint();break;
+ case 'check':check();break;
+ case 'next':round.pos++;next();break;
+ case 'same':start(1,25,round.order);break;
+ case 'retry':{
+  const missed=(round?.results||data.last.results).filter(x=>x.missed).map(x=>x.index);
+  start(3,25,missed.sort((a,b)=>data.stats[b].wrong-data.stats[a].wrong));break;
+ }
+ case 'again':
+  if(!round||round.mode===2)start(2,data.last.n);
+  else start(round.mode,round.order.length,round.mode===3?round.order:null,round.study);
+  break;
+ case 'last':report(data.last);break;
+ case 'reset':if(confirm('Clear all spelling progress and quiz scores on this browser?')){data=fresh();save();progressPage()}break;
+ }
+});
+function keepVisible(){
+ if(document.activeElement===$('answer'))$('entry')?.scrollIntoView({block:'nearest'});
+}
+app.addEventListener('focusin',()=>setTimeout(keepVisible,260));
+window.visualViewport?.addEventListener('resize',keepVisible);
+window.addEventListener('pagehide',stopSpeech);
+home();
+</script>
+</html>

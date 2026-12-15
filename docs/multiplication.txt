@@ -1,0 +1,23 @@
+MY TIMES TABLE STAR  |  Samsung Galaxy Tab A11 WiFi
+
+Open the game
+1. Email My_Times_Table_Star.html or My_Times_Table_Star.zip to the tablet and download the attachment. Either file is enough.
+2. Open Samsung My Files → Downloads. If using the ZIP, extract it first.
+3. Tap My_Times_Table_Star.html and choose Chrome or Samsung Internet if offered. Look for the smiling star and six activity buttons.
+
+If Gmail blocks either format, copy the HTML to Downloads with a USB cable using File transfer. If an email preview shows code or buttons do nothing, open the saved HTML from My Files. Try the other browser if available. Some Android setups restrict local web pages. If neither works, open the HTML on a computer. No installation, server or account is needed.
+
+First session and tablet checks
+• Learn Tables → Table of 2. Check that ten facts appear. Tap 2 × 3, then Show Me. Look for two groups of three dots. Tap Hear This. Try Skip counting → Count With Me and Find the missing number. Flashcards can use one table or all nine.
+• Listen & Recite → choose a table → Play Table. Follow the highlighted facts. Try Slow and Normal. Resume restarts the paused line. Repeat starts at the beginning.
+• Practise Tables → choose a table. Tap the answer box, type a number and tap Check. Rotate the tablet to test the keyboard in both directions. If it covers Check, close the keyboard with Android Back or use Tap Answer for three choices.
+• Challenge Quiz → Quick Quiz. Type five answers. Try one deliberate mistake to check that the results show 4/5 and 80%. Review the correction and choose Practise My Mistakes. For ten questions choose Practice Quiz. Mega Quiz mixes tables to give 20 different facts. Full Table Test has its own table selector.
+• Open My Tricky Questions. Frequent mistakes come first, sometimes with a familiar fact for encouragement. Get a difficult fact right first time in two separate practice rounds to clear it. Quiz mistakes count too.
+• Check My Progress. Each first-try success in practice or a quiz earns one star. Table bars count different facts ever correct first time. Earn a badge by getting all ten right first time in one table practice or Full Table Test. Tap See results to finish practice. Flashcards and counting are unscored.
+• Close and reopen the same file in the same browser. Check the stars again. Local file storage varies. If blocked, progress lasts only while the page stays open. Reopening starts at Home.
+
+Offline check
+Enable Airplane Mode, make sure WiFi is off and reopen the file. Try learning, practice and a quiz. On Home open Parent Settings → Test speech. Listen for “Three times four equals twelve”. Try Play Table too.
+If silent, check media volume. Search tablet Settings for “Text-to-speech”. Check the preferred engine and its installed English voices. If needed, reconnect and install English (United Kingdom) voice data through the built-in engine. Reopen the game and test offline again. Menu names vary. A browser may not expose a working offline voice even if one is installed. All maths activities can be used visually.
+
+Parent Settings also controls automatic speech, speed and the default table. To clear scores, stars, mistakes and badges, tap Reset Progress and confirm. This keeps your settings.

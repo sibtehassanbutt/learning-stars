@@ -1,0 +1,19 @@
+MY TIMES TABLE STAR  |  Verification summary
+
+Standalone HTML · 29,659 bytes
+ZIP · 11,698 bytes. Verified one entry, byte-for-byte identical to the HTML.
+Nine tables from 2 to 10, each multiplied by 1 through 10. All 90 ordered facts checked.
+
+Passed in desktop Chrome 158 on Windows with Playwright, local file access and browser networking set offline
+• Opened the home screen and selected a table by simulated touch. Checked learning rows, all 90 products, group sizes and dot totals, skip sequences for every table, missing numbers, and single and mixed flashcard decks.
+• Checked all 90 sets of three answer choices for uniqueness, range and correct answer inclusion. Tested typed and tapped answers, two misses, visual help, retry, first-try scoring, random practice without duplicates and mistake review.
+• Ran 5, 10 and 20 question quizzes with controlled mistakes and verified 80% results. Tested a perfect Full Table Test, distinct questions, repeated submission protection and all nine table practice badges.
+• Verified no-tricky state, priority by mistake frequency, two separate successful practice rounds, progress, settings, reset cancellation and confirmation.
+• Tested invalid, blank, decimal, signed, oversized and zero-padded input. Checked reload, closing and reopening a tab, invalid stored structure and unavailable storage.
+• Simulated delayed and absent voices, local British voice preference, callback-driven recitation, pause and restart, speech errors and cancellation on navigation. No actual audio quality assessment.
+• Checked for horizontal page overflow at 320, 360, 400, 600, 800 and 980 CSS pixels across representative screens. Checked answer area height with a reduced 800 × 240 viewport. Inspected the 600 × 900 home screen.
+• No page errors or external page requests observed. CSS, JavaScript and graphics are inline. Speech relies on voices the browser reports as local.
+
+Choices and limitations
+A single table has ten different facts. Mega Quiz always uses mixed tables so its 20 questions do not repeat. Quiz and practice stars count first tries. Tricky facts require two successful practice rounds. Flashcards and skip-counting puzzles are unscored.
+No physical Galaxy Tab A11, Android Chrome, Samsung Internet, real virtual keyboard, email transfer or actual offline speech engine was tested. Browser file permissions, storage retention and offline voices vary. See Parent_Instructions.txt for checks on the tablet.

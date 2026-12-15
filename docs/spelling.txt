@@ -1,0 +1,51 @@
+MY SPELLING STAR   |   Parent guide
+
+Open the game
+Email the HTML file or the ZIP. On the tablet save the attachment, then go to My Files → Downloads. Extract the ZIP first if you used it. Tap My_Spelling_Star.html and choose Chrome or Samsung Internet if offered. You should see a smiling star and five buttons. No installation or server is needed.
+
+If email blocks either format, copy the HTML into Downloads by USB using File transfer. If you see a preview or the buttons do nothing, open the saved file from My Files with the other browser. Local HTML access varies. If neither browser runs it, use the HTML on your computer for tonight’s revision.
+
+Two-minute tablet check
+1. Tap Learn My Words → Quick. Tap Hear My Word and check the pronunciation. Hide My Word, tap the box, type and tap Check My Spelling. Rotate the tablet and check that typing and Check are comfortable.
+2. If suggestions give away spellings, temporarily turn off Predictive text in Samsung Keyboard settings, or Show suggestion strip and Auto-correction in Gboard → Text correction. Restore your preferences afterwards.
+3. Turn on Airplane Mode and make sure Wi-Fi is off. Open My Progress → For grown-ups → Test voice. Listen for “Fantastic”. Try Hear Again in Listen & Spell too.
+4. Still offline, take Final Spelling Quiz → Quick Quiz. Submit five answers and check the score and corrections. Close and reopen the same file in the same browser. Check My Progress → Last quiz. Some browsers forget local file data. Reopening starts at Home and does not resume an unfinished round.
+
+If speech is silent
+Check media volume. Search tablet Settings for “Text-to-speech”. Open the preferred engine’s settings and check installed English voice data. If needed, reconnect to install English (United Kingdom) using the built-in engine, then reopen and retest offline. Names vary. The browser may still hide the voice or report it incorrectly. Use Learn My Words or read aloud from the numbered list below. Keep this guide off the child’s screen.
+
+Tonight’s revision
+• Learn My Words → Full practice. Look, listen, hide, spell and check. Turn off Mix up the words for school order.
+• Choose Listen & Spell at the end to practise the same set. A first miss gives another try. After two misses the spelling appears.
+• My Tricky Words starts with the most frequent mistakes. Two first-try successes without extra help master a word. Looking in the initial study step is allowed. Hints, extra looks and retries earn encouragement but no first-try point.
+• Final Spelling Quiz → Full 25-word Quiz. Replay as needed. Answers appear only at the end. Tap Practise My Mistakes to revise those misses.
+• My Progress counts distinct words and cumulative first-try successes. To clear saved results, open For grown-ups → Reset Progress and confirm.
+
+Grown-up dictation key
+Read the word matching “Grown-up list · No.” on each typing screen. This number stays correct even when shuffled.
+
+ 1  Christmas
+ 2  Battered
+ 3  Magnifying
+ 4  Curiously
+ 5  Discoloured
+ 6  Advertising
+ 7  Desperate
+ 8  Episode
+ 9  Hedge
+10  Meadow
+11  Creepiness
+12  Stream
+13  Peeped
+14  Conversation
+15  Occurred
+16  Marmalade
+17  Disappointment
+18  Giggles
+19  Worse
+20  Glance
+21  Solitude
+22  Pleasure
+23  Sprightly
+24  Refrigerator
+25  Fantastic
